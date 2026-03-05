@@ -1,0 +1,18 @@
+[Unit]
+Description=Asset Backend Spring Boot Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/apps/asset-backend
+Environment=DB_URL=jdbc:mysql://YOUR_RDS_ENDPOINT:3306/assetdb?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+Environment=DB_USERNAME=assetuser
+Environment=DB_PASSWORD=change_me
+Environment=SERVER_PORT=8080
+ExecStart=/usr/bin/java -jar /home/ubuntu/apps/asset-backend/target/asset-backend-0.0.1-SNAPSHOT.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
